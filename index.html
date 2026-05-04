@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Portfolio – Maxence Destienne</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  :root {
+    --blue: #185FA5; --blue-light: #E6F1FB; --blue-mid: #378ADD;
+    --gray: #5F5E5A; --gray-light: #F1EFE8; --gray-mid: #B4B2A9;
+    --text: #2C2C2A; --text-sec: #5F5E5A;
+    --border: rgba(0,0,0,0.1); --white: #fff;
+    --radius: 10px;
+  }
+  body { font-family: 'Segoe UI', system-ui, sans-serif; color: var(--text); background: #f7f8fa; font-size: 15px; line-height: 1.6; }
+  a { color: var(--blue); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+  nav { background: var(--white); border-bottom: 0.5px solid var(--border); position: sticky; top: 0; z-index: 100; }
+  nav ul { display: flex; gap: 0; list-style: none; max-width: 900px; margin: 0 auto; padding: 0 1.5rem; flex-wrap: wrap; }
+  nav ul li a { display: block; padding: 1rem 0.9rem; font-size: 13px; color: var(--text-sec); font-weight: 500; letter-spacing: 0.02em; border-bottom: 2px solid transparent; transition: color 0.2s, border-color 0.2s; }
+  nav ul li a:hover { color: var(--blue); border-bottom-color: var(--blue); text-decoration: none; }
+  section { max-width: 900px; margin: 0 auto; padding: 3rem 1.5rem; }
+  section + section { border-top: 0.5px solid var(--border); }
+  h2.section-title { font-size: 11px; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; color: var(--blue); margin-bottom: 1.5rem; }
+  h3 { font-size: 16px; font-weight: 500; margin-bottom: 0.4rem; }
+  #accueil { background: var(--white); max-width: 100%; border-bottom: 0.5px solid var(--border); }
+  #accueil > div { max-width: 900px; margin: 0 auto; padding: 4rem 1.5rem 3.5rem; display: flex; align-items: center; gap: 2.5rem; flex-wrap: wrap; }
+  .avatar { width: 100px; height: 100px; border-radius: 50%; background: var(--blue-light); display: flex; align-items: center; justify-content: center; font-size: 28px; font-weight: 600; color: var(--blue); flex-shrink: 0; border: 3px solid #B5D4F4; }
+  .header-text h1 { font-size: 26px; font-weight: 600; margin-bottom: 0.2rem; }
+  .header-text .subtitle { font-size: 15px; color: var(--blue); font-weight: 500; margin-bottom: 0.5rem; }
+  .header-text .badge { display: inline-block; background: var(--blue-light); color: var(--blue); font-size: 12px; font-weight: 500; padding: 3px 10px; border-radius: 20px; border: 0.5px solid #B5D4F4; }
+  .card { background: var(--white); border: 0.5px solid var(--border); border-radius: var(--radius); padding: 1.25rem 1.5rem; margin-bottom: 1rem; }
+  .card:last-child { margin-bottom: 0; }
+  .timeline { position: relative; padding-left: 1.5rem; }
+  .timeline::before { content: ''; position: absolute; left: 6px; top: 8px; bottom: 8px; width: 1.5px; background: var(--gray-mid); }
+  .timeline-item { position: relative; margin-bottom: 1.5rem; }
+  .timeline-item:last-child { margin-bottom: 0; }
+  .timeline-item::before { content: ''; position: absolute; left: -1.5rem; top: 6px; width: 10px; height: 10px; border-radius: 50%; background: var(--blue); border: 2px solid var(--white); box-shadow: 0 0 0 2px var(--blue); }
+  .timeline-date { font-size: 12px; color: var(--text-sec); font-weight: 500; margin-bottom: 2px; }
+  .timeline-title { font-size: 15px; font-weight: 500; }
+  .timeline-sub { font-size: 13px; color: var(--text-sec); }
+  .skills-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 1rem; }
+  .skill-group h4 { font-size: 13px; font-weight: 600; color: var(--blue); margin-bottom: 0.6rem; }
+  .skill-tag { display: inline-block; background: var(--gray-light); color: var(--text); font-size: 12px; padding: 3px 9px; border-radius: 20px; margin: 2px 3px 2px 0; border: 0.5px solid var(--border); }
+  .metiers-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1rem; }
+  .metier-card { background: var(--white); border: 0.5px solid var(--border); border-radius: var(--radius); padding: 1.25rem; text-align: center; }
+  .metier-icon { width: 44px; height: 44px; border-radius: 50%; background: var(--blue-light); display: flex; align-items: center; justify-content: center; margin: 0 auto 0.75rem; }
+  .metier-icon svg { width: 20px; height: 20px; fill: var(--blue); }
+  .metier-card h4 { font-size: 14px; font-weight: 500; margin-bottom: 0.3rem; }
+  .metier-card p { font-size: 12px; color: var(--text-sec); }
+  .metier-card .carte-link { display: inline-block; margin-top: 0.6rem; font-size: 12px; color: var(--blue); border: 0.5px solid #B5D4F4; border-radius: 20px; padding: 2px 10px; }
+  .vignettes-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1rem; }
+  .vignette { background: var(--white); border: 0.5px solid var(--border); border-radius: var(--radius); padding: 1.5rem 1.25rem; text-align: center; transition: border-color 0.2s; }
+  .vignette:hover { border-color: var(--blue-mid); }
+  .vignette-icon { width: 48px; height: 48px; border-radius: var(--radius); background: var(--blue-light); display: flex; align-items: center; justify-content: center; margin: 0 auto 0.75rem; }
+  .vignette-icon svg { width: 22px; height: 22px; fill: var(--blue); }
+  .vignette h4 { font-size: 14px; font-weight: 500; margin-bottom: 0.25rem; }
+  .vignette p { font-size: 12px; color: var(--text-sec); }
+  .tag-wip { display: inline-block; margin-top: 0.5rem; font-size: 11px; background: #FAEEDA; color: #633806; padding: 2px 8px; border-radius: 20px; border: 0.5px solid #FAC775; }
+  .veille-item { margin-bottom: 1.25rem; padding-bottom: 1.25rem; border-bottom: 0.5px solid var(--border); }
+  .veille-item:last-child { border-bottom: none; margin-bottom: 0; padding-bottom: 0; }
+  .veille-tag { font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.08em; color: var(--blue); margin-bottom: 0.3rem; }
+  .contact-form { display: flex; flex-direction: column; gap: 0.75rem; max-width: 480px; }
+  .contact-form label { font-size: 13px; color: var(--text-sec); margin-bottom: 2px; display: block; }
+  .contact-form input, .contact-form textarea { width: 100%; padding: 0.55rem 0.75rem; border: 0.5px solid var(--border); border-radius: 6px; font-size: 14px; font-family: inherit; background: var(--white); color: var(--text); }
+  .contact-form textarea { min-height: 110px; resize: vertical; }
+  .contact-form button { align-self: flex-start; padding: 0.55rem 1.25rem; background: var(--blue); color: #fff; border: none; border-radius: 6px; font-size: 14px; font-weight: 500; cursor: pointer; }
+  .contact-form button:hover { background: #0C447C; }
+  .cv-btn { display: inline-flex; align-items: center; gap: 8px; background: var(--white); border: 0.5px solid var(--blue-mid); border-radius: 6px; padding: 0.6rem 1.1rem; font-size: 14px; color: var(--blue); font-weight: 500; }
+  .cv-btn svg { width: 16px; height: 16px; fill: var(--blue); }
+  .cv-btn:hover { background: var(--blue-light); text-decoration: none; }
+  footer { background: var(--white); border-top: 0.5px solid var(--border); text-align: center; padding: 1.5rem; font-size: 12px; color: var(--text-sec); }
+  .note { margin-top: 1rem; font-size: 13px; color: var(--text-sec); font-style: italic; }
+</style>
+</head>
+<body>
+
+<nav>
+  <ul>
+    <li><a href="#accueil">Accueil</a></li>
+    <li><a href="#presentation">Présentation</a></li>
+    <li><a href="#parcours">Parcours</a></li>
+    <li><a href="#formation">Formation</a></li>
+    <li><a href="#metiers">Métiers</a></li>
+    <li><a href="#competences">Compétences</a></li>
+    <li><a href="#realisations">Réalisations</a></li>
+    <li><a href="#veille">Veille</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<div id="accueil">
+  <div>
+    <div class="avatar">MD</div>
+    <div class="header-text">
+      <h1>Maxence Destienne</h1>
+      <div class="subtitle">Étudiant en informatique</div>
+      <div style="margin-bottom:0.75rem;font-size:14px;color:var(--text-sec);">Systèmes et Réseaux — BTS SIO option SISR</div>
+      <span class="badge">Alternant chez ArcelorMittal Building Solutions</span>
+    </div>
+  </div>
+</div>
+
+<section id="presentation">
+  <h2 class="section-title">Présentation</h2>
+  <div class="card">
+    <p style="margin-bottom:0.75rem;">Passionné par l'informatique et les infrastructures réseau, j'ai intégré le BTS Services Informatiques aux Organisations (SIO), option SISR, après l'obtention de mon baccalauréat. Ce parcours me permet d'acquérir des bases solides en administration systèmes, gestion de réseaux et support aux utilisateurs.</p>
+    <p style="margin-bottom:0.75rem;">Mon objectif est de développer une expertise technique dans les domaines des infrastructures informatiques, en vue d'intégrer une entreprise en tant qu'administrateur systèmes et réseaux ou technicien support.</p>
+  </div>
+</section>
+
+<section id="parcours">
+  <h2 class="section-title">Parcours</h2>
+  <div class="timeline">
+    <div class="timeline-item">
+      <div class="timeline-date">2025 – Aujourd'hui</div>
+      <div class="timeline-title">BTS SIO option SISR</div>
+      <div class="timeline-sub">Systèmes et Réseaux — En cours</div>
+    </div>
+    <div class="timeline-item">
+      <div class="timeline-date">2023</div>
+      <div class="timeline-title">Baccalauréat</div>
+      <div class="timeline-sub">Obtention du baccalauréat — Lycée ESTIC Saint-Dizier</div>
+    </div>
+  </div>
+</section>
+
+<section id="formation">
+  <h2 class="section-title">Formation actuelle — BTS SIO SISR</h2>
+  <div class="card">
+    <p style="margin-bottom:0.75rem;">Le BTS Services Informatiques aux Organisations (SIO) prépare aux métiers de l'informatique dans les entreprises et les organisations. L'option SISR (Solutions d'Infrastructure, Systèmes et Réseaux) forme aux métiers liés à la conception, la mise en place et la maintenance des infrastructures réseaux et systèmes.</p>
+    <p>La formation couvre notamment : l'administration de réseaux locaux et distants, la gestion des systèmes d'exploitation (Windows Server, Linux), la sécurisation des infrastructures, le support et l'assistance aux utilisateurs, ainsi que la gestion de parc informatique.</p>
+  </div>
+</section>
+
+<section id="metiers">
+  <h2 class="section-title">Métiers visés</h2>
+  <div class="metiers-grid">
+    <div class="metier-card">
+      <div class="metier-icon"><svg viewBox="0 0 24 24"><path d="M20 3H4a1 1 0 0 0-1 1v16a1 1 0 0 0 1 1h16a1 1 0 0 0 1-1V4a1 1 0 0 0-1-1zm-1 16H5V5h14v14z"/><path d="M7 12h2v5H7zm4-3h2v8h-2zm4-3h2v11h-2z"/></svg></div>
+      <h4>Administrateur Systèmes & Réseaux</h4>
+      <p>Gestion et maintenance des infrastructures informatiques d'une organisation.</p>
+    </div>
+    <div class="metier-card">
+      <div class="metier-icon"><svg viewBox="0 0 24 24"><path d="M20 18c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2H4c-1.1 0-2 .9-2 2v10c0 1.1.9 2 2 2H0v2h24v-2h-4zM4 6h16v10H4V6z"/></svg></div>
+      <h4>Technicien Support</h4>
+      <p>Assistance et support technique aux utilisateurs, gestion des incidents.</p>
+    </div>
+  </div>
+</section>
+
+<section id="competences">
+  <h2 class="section-title">Compétences — 1re année SISR</h2>
+  <div class="skills-grid">
+    <div class="card skill-group">
+      <h4>Gestion de parc</h4>
+      <span class="skill-tag">OCS Inventory</span>
+      <span class="skill-tag">GLPI</span>
+      <span class="skill-tag">Gestion des tickets</span>
+    </div>
+    <div class="card skill-group">
+      <h4>Réseau Cisco</h4>
+      <span class="skill-tag">Switch / Commutateur</span>
+      <span class="skill-tag">Routeur</span>
+      <span class="skill-tag">CLI (ligne de commande)</span>
+    </div>
+    <div class="card skill-group">
+      <h4>Systèmes d'exploitation</h4>
+      <span class="skill-tag">Windows 11</span>
+      <span class="skill-tag">Windows Server</span>
+      <span class="skill-tag">Debian</span>
+      <span class="skill-tag">Ubuntu</span>
+    </div>
+    <div class="card skill-group">
+      <h4>Active Directory</h4>
+      <span class="skill-tag">Comptes & groupes</span>
+      <span class="skill-tag">GPO</span>
+      <span class="skill-tag">Domaine AD</span>
+    </div>
+    <div class="card skill-group">
+      <h4>Services réseau</h4>
+      <span class="skill-tag">Apache 2</span>
+      <span class="skill-tag">MariaDB</span>
+      <span class="skill-tag">Impression</span>
+      <span class="skill-tag">Sauvegarde</span>
+    </div>
+    <div class="card skill-group">
+      <h4>Support utilisateurs</h4>
+      <span class="skill-tag">GLPI</span>
+      <span class="skill-tag">Comptes locaux</span>
+      <span class="skill-tag">Gestion des droits</span>
+    </div>
+  </div>
+</section>
+
+<section id="realisations">
+  <h2 class="section-title">Réalisations</h2>
+  <div class="vignettes-grid">
+    <div class="vignette">
+      <div class="vignette-icon"><svg viewBox="0 0 24 24"><path d="M20 6h-2.18c.07-.44.18-.88.18-1.36C18 2.06 15.96 0 13.36 0c-1.4 0-2.72.6-3.64 1.64L8 4 6.28 1.64C5.36.6 4.04 0 2.64 0 1.04 0 0 1.04 0 2.64c0 .48.11.92.18 1.36H0v2h20v-2zM12 18H8v-4h4v4zm2-8H6v-2h8v2z"/></svg></div>
+      <h4>Alternance en entreprise</h4>
+      <p>Alternant chez ArcelorMittal Building Solutions</p>
+    </div>
+    <div class="vignette">
+      <div class="vignette-icon"><svg viewBox="0 0 24 24"><path d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm-7 14l-5-5 1.41-1.41L12 14.17l7.59-7.59L21 8l-9 9z"/></svg></div>
+      <h4>Atelier 2</h4>
+      <p>Projet d'intégration d'un entreprise dans notre parc informatique</p>
+
+    </div>
+    <div class="vignette">
+      <div class="vignette-icon"><svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-6h2v6zm0-8h-2V7h2v2z"/></svg></div>
+      <h4>Projet réseau Cisco</h4>
+      <p>Configuration de switch & routeur</p>
+    </div>
+    <div class="vignette">
+      <div class="vignette-icon"><svg viewBox="0 0 24 24"><path d="M4 6H2v14c0 1.1.9 2 2 2h14v-2H4V6zm16-4H8c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2zm-1 9H9V9h10v2zm-4 4H9v-2h6v2zm4-8H9V5h10v2z"/></svg></div>
+      <h4>Infrastructure Active Directory</h4>
+      <p>Déploiement domaine AD, GPO</p>
+
+    </div>
+  </div>
+
+</section>
+
+<section id="veille">
+  <h2 class="section-title">Veille informationnelle</h2>
+  <div class="card" style="margin-bottom:1rem;">
+    <p style="font-size:14px;">Pour rester informé des actualités informatiques, je consulte régulièrement quelques sites spécialisés comme 01net.com, LeMagIT et ZDNet. J'utilise également les alertes Google pour suivre certains sujets précis, et je regarde des vidéos YouTube de vulgarisation informatique.</p>
+  </div>
+  <div class="card">
+    <div class="veille-item">
+      <div class="veille-tag">Cybersécurité</div>
+      <p style="font-size:14px;">La cybersécurité est un enjeu croissant pour toutes les organisations. Je surveille ce thème afin de comprendre les menaces actuelles (ransomwares, phishing, vulnérabilités réseau) et les bonnes pratiques de protection. Ce sujet est directement lié à mon orientation SISR, où la sécurisation des infrastructures est une compétence clé.</p>
+    </div>
+    <div class="veille-item">
+      <div class="veille-tag">Virtualisation & Cloud</div>
+      <p style="font-size:14px;">La virtualisation (VMware, Hyper-V) et les services cloud (Azure, AWS) transforment les infrastructures informatiques modernes. Je surveille ce domaine car ces technologies sont de plus en plus présentes en entreprise et constituent des compétences recherchées pour les profils SISR.</p>
+    </div>
+  </div>
+</section>
+
+<section id="cv" style="padding-top:2rem;padding-bottom:2rem;">
+  <h2 class="section-title">Curriculum Vitae</h2>
+  <p style="margin-bottom:1rem;font-size:14px;color:var(--text-sec);">Téléchargez mon CV au format PDF pour découvrir mon parcours et mes compétences en détail.</p>
+  <a href="CV Destienne Maxence.pdf" class="cv-btn">
+    <svg viewBox="0 0 24 24"><path d="M19 9h-4V3H9v6H5l7 7 7-7zM5 18v2h14v-2H5z"/></svg>
+    Télécharger mon CV (PDF)
+  </a>
+</section>
+
+<section id="contact">
+  <h2 class="section-title">Contact</h2>
+  <p style="margin-bottom:1.25rem;font-size:14px;color:var(--text-sec);">Vous souhaitez me contacter pour en savoir plus sur mon profil ? N'hésitez pas à me laisser un message.</p>
+  <div class="card" style="max-width:520px;">
+    <div class="contact-form">
+      <div><label>Nom</label><input type="text" placeholder="Votre nom"></div>
+      <div><label>Email</label><input type="email" placeholder="votre@email.fr"></div>
+      <div><label>Sujet</label><input type="text" placeholder="Objet de votre message"></div>
+      <div><label>Message</label><textarea placeholder="Votre message..."></textarea></div>
+      <button type="button">Envoyer le message</button>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <p>© 2025 Maxence Destienne — Étudiant BTS SIO SISR</p>
+</footer>
+
+</body>
+</html>
